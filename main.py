@@ -26,6 +26,12 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+def app_dir() -> Path:
+    """Папка приложения: для dev — рядом со скриптом; для frozen-исполняемого — рядом с самим exe."""
+    if getattr(sys, "frozen", False):
+        return Path(sys.executable).resolve().parent
+    return SCRIPT_DIR
+
 from config import load_config          # noqa: E402
 from logger import setup_logging        # noqa: E402
 from sender import send_report          # noqa: E402
@@ -35,7 +41,7 @@ logger = logging.getLogger(__name__)
 
 # --- Пути к служебным файлам (PID и флаг остановки) — в папке run/ рядом со скриптом ---
 def run_dir() -> Path:
-    return SCRIPT_DIR / "run"
+    return app_dir() / "run"
 
 def pid_file() -> Path:
     return run_dir() / "tracker.pid"
@@ -203,9 +209,16 @@ def cmd_start(args):
         remove_runtime_files()
 
     pythonw = find_pythonw()
-    cmd = [pythonw, str(SCRIPT_DIR / "main.py"), "run"]
-    if args.debug:
-        cmd.append("--debug")
+    if getattr(sys, "frozen", False):
+        # В frozen-режиме (сборка PyInstaller) запускаем сам exe без консольного окна,
+        # а не интерпретатор + скрипт.
+        cmd = [sys.executable, "run"]
+        if args.debug:
+            cmd.append("--debug")
+    else:
+        cmd = [pythonw, str(SCRIPT_DIR / "main.py"), "run"]
+        if args.debug:
+            cmd.append("--debug")
 
     creationflags = 0
     env = dict(os.environ)
@@ -298,7 +311,7 @@ def build_parser():
     common.add_argument("--debug", action="store_true", help="вывод лога в консоль")
 
     parser = argparse.ArgumentParser(description="Отслеживание активности ПК и отправка статуса по HTTP")
-    sub = parser.add_subparsers(dest="command", required=True)
+    sub = parser.add_subparsers(dest="command")
 
     p_run = sub.add_parser("run", parents=[common], help="запустить цикл отслеживания в текущем процессе")
     p_run.add_argument("--tray", action="store_true", help="показать трей-иконку On/Off (только для ручного запуска)")
@@ -320,6 +333,10 @@ def build_parser():
 
 def main():
     args = build_parser().parse_args()
+    if getattr(args, "command", None) is None:
+        # Запуск без команды (например, двойной клик по exe из ярлыка установщика) — показываем справку
+        build_parser().print_help()
+        return 0
     try:
         code = args.func(args)
     except ValueError as e:

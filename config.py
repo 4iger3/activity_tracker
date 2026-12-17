@@ -8,6 +8,7 @@
 """
 import json
 import os
+import sys
 import uuid
 from pathlib import Path
 
@@ -27,9 +28,10 @@ DEFAULTS = {
     "use_tray": False,                     # показывать трей-иконку в режиме run (опционально)
 }
 
-# Путь к файлу конфига по умолчанию — рядом с main.py
+# Путь к файлу конфига по умолчанию — рядом с main.py / с exe (frozen-режим)
 def default_config_path() -> Path:
-    return Path(__file__).resolve().parent / "config.json"
+    base = Path(sys.executable).resolve().parent if getattr(sys, "frozen", False) else Path(__file__).resolve().parent
+    return base / "config.json"
 
 
 def load_config(path=None):

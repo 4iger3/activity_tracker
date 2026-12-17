@@ -39,6 +39,37 @@ activity_tracker/
 
 ---
 
+## Готовый .exe / Установочный файл
+
+Готовые сборки для Windows (сборка через **PyInstaller** + **Inno Setup**):
+
+| Артефакт | Файл | Назначение |
+|----------|------|------------|
+| **Установочный файл** | `dist/ActivityTracker-Setup.exe` | Самораспаковывающийся установщик Inno Setup для Windows (без прав администратора, ставится в профиль пользователя). |
+| **Самостоятельный exe** | `dist/ActivityTracker.exe` | Однофайловая сборка PyInstaller (`--onefile`, ~12 МБ), содержит все зависимости (в т.ч. `requests`). |
+
+### Установка через установочный файл
+
+1. Запустите `ActivityTracker-Setup.exe` и следуйте мастеру (папка по умолчанию: `%USERPROFILE%\AppData\Local\Activity Tracker`).
+2. После установки отредактируйте `config.json` в папке рядом с exe (`%USERPROFILE%\AppData\Local\Activity Tracker\config.json`) — см. раздел «Настройка».
+3. Запускайте через команды exe: `ActivityTracker.exe start | stop | status | test | run`.
+
+### Особенности готовой сборки
+
+- **Frozen-режим** (`sys.frozen`): пути к `config.json`, `logs/`, `run/` и сохранение `device_id` резолвятся **относительно папки с exe**, а не от temp-директории PyInstaller.
+- **Фоновый режим** (`start`) запускает сам exe без консольного окна (`CREATE_NO_WINDOW | DETACHED_PROCESS`).
+- Запуск без аргументов (`ActivityTracker.exe`) — показывает справку.
+
+### Пересборка (для разработчика)
+
+```bat
+pip install pyinstaller
+pyinstaller --onefile --name ActivityTracker main.py
+"C:\Users\4iger3\AppData\Local\Programs\Inno Setup 6\ISCC.exe" installer\ActivityTracker.iss
+```
+
+---
+
 ## Настройка (config.json)
 
 | Поле | По умолчанию | Описание |
