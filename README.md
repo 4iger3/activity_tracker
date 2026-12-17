@@ -277,7 +277,30 @@ python main.py status    # статус должен показать «не з�
 
 ---
 
-## Ограничения и допущения
+## Activity Viewer (приёмник API-сигналов)
+
+Отдельная программа **Activity Viewer** — приёмник HTTP API от уже готового клиента **Activity Tracker** (работает на другом ПК).
+
+- **GUI**: tkinter/ttk (без внешних зависимостей) — статус сервера, таблица принятых сигналов.
+- **HTTP**: `ThreadingHTTPServer` в фоновом потоке — GUI не зависает.
+- **Хранение**: SQLite (`activity.db`), история сохраняется между запусками.
+- **Сборка**: PyInstaller (`--onefile --noconsole --name ActivityViewer`).
+
+### API-контракт
+- `POST /api/activity` (путь берётся из конфига, по умолчанию `/api/activity`).
+- Тело: `{"device_id": ..., "timestamp": ..., "interval_seconds": ..., "active_seconds": ..., "idle_seconds": ..., "is_active_now": ...}`.
+- Токен: `Authorization: Bearer <token>` (config.json / env `ACTIVITY_VIEWER_TOKEN`) — при неверном/отсутствующем токене: `401`.
+
+### Сборка Activity Viewer
+
+```bat
+pip install pyinstaller
+pyinstaller --onefile --noconsole --name ActivityViewer main.py
+```
+
+---
+
+## Ограничения и допущений
 
 - **Только Windows 11** — детекция активности использует WinAPI `GetLastInputInfo` (через ctypes); на других ОС программа запустится, но не сможет определить бездействие (логирует предупреждение и продолжает работу).
 - **Трей-иконка** работает только в ручном режиме `run --tray` — в фоновом режиме (`start`) управление через CLI.
