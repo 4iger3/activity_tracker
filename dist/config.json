@@ -1,0 +1,14 @@
+{
+  "device_id": "1f18599b539242cb94f9e673047e860c",
+  "endpoint_url": "http://127.0.0.1:8080/api/activity",
+  "token": "",
+  "interval_seconds": 600,
+  "idle_threshold_seconds": 60,
+  "sample_interval_seconds": 1,
+  "retry_attempts": 3,
+  "retry_base_delay_seconds": 2,
+  "request_timeout_seconds": 10,
+  "log_file": "logs/tracker.log",
+  "log_level": "INFO",
+  "use_tray": false
+}

@@ -19,6 +19,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+from types import SimpleNamespace
 
 # Импорты локальных модулей — main.py должен работать из любой рабочей директории,
 # поэтому добавляем папку скрипта в sys.path (если запускается напрямую).
@@ -333,11 +334,10 @@ def build_parser():
 
 def main():
     args = build_parser().parse_args()
-    if getattr(args, "command", None) is None:
-        # Запуск без команды (например, двойной клик по exe из ярлыка установщика) — показываем справку
-        build_parser().print_help()
-        return 0
     try:
+        if getattr(args, "command", None) is None:
+            # Запуск без команды (например, двойной клик по exe из ярлыка установщика) — стартуем в фоне
+            return cmd_start(SimpleNamespace(debug=False, config=None))
         code = args.func(args)
     except ValueError as e:
         print(f"Ошибка конфигурации: {e}", file=sys.stderr)

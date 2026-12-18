@@ -21,12 +21,12 @@ def setup_logging(log_file, level="INFO", console=False):
     log_file — путь к файлу лога (относительно папки проекта или абсолютный).
     console=True добавляет вывод в консоль (для отладки / режима run с --debug).
     """
-    logger = logging.getLogger(LOGGER_NAME)
+    logger = logging.getLogger()  # ROOT-логгер: модули (main/sender/tracker) вызывают getLogger(__name__)
     if logger.handlers:  # уже настроен — не дублируем обработчики
         return logger
 
     logger.setLevel(level)
-    logger.propagate = False  # не пробрасывать в корневой логгер (иначе двойной вывод)
+    logger.propagate = True  # модуль-логгеры пробрасывают записи в root — root пишет в файл/консоль
 
     fmt = logging.Formatter(FORMAT, datefmt=DATE_FORMAT)
 

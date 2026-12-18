@@ -20,10 +20,10 @@ class ActivityViewerApp:
         top = ttk.Frame(root)
         top.pack(fill="x", padx=10, pady=6)
 
-        self.status_var = ttk.StringVar(value="Server: STOPPED")
-        self.port_var = ttk.StringVar(value=f"Port: {self.cfg['port']}")
-        self.path_var = ttk.StringVar(value=f"API path: {self.cfg['path']}")
-        self.token_var = ttk.StringVar(value="Token: not required" if not self.cfg.get("token") else "Token: required")
+        self.status_var = tk.StringVar(value="Server: STOPPED")
+        self.port_var = tk.StringVar(value=f"Port: {self.cfg['port']}")
+        self.path_var = tk.StringVar(value=f"API path: {self.cfg['path']}")
+        self.token_var = tk.StringVar(value="Token: not required" if not self.cfg.get("token") else "Token: required")
 
         ttk.Label(top, textvariable=self.status_var, font=("Segoe UI", 11, "bold")).pack(anchor="w")
         ttk.Label(top, textvariable=self.port_var).pack(anchor="w")
