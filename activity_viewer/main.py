@@ -60,11 +60,11 @@ class ActivityViewerApp:
         bottom = ttk.Frame(root)
         bottom.pack(fill="x", padx=10, pady=8)
 
-        ttk.Button(bottom, text="Start Server", command=self.start_server).pack(side="left", padx=4)
-        ttk.Button(bottom, text="Stop Server", command=self.stop_server).pack(side="left", padx=4)
         ttk.Button(bottom, text="Clear History", command=self.clear_history).pack(side="left", padx=4)
 
         self.refresh()
+        # Сервер запускается автоматически при старте — кнопки Start/Stop удалены (Issue #1)
+        self.start_server()
         self.root.after(1000, self._poll)  # периодический опрос истории из SQLite
 
     def start_server(self):
