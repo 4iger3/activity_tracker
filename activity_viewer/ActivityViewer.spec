@@ -2,7 +2,7 @@
 
 
 a = Analysis(
-    ['C:/Users/4iger3/Documents/VScode/API tracker/activity_tracker/activity_viewer/main.py'],
+    ['main.py'],
     pathex=[],
     binaries=[],
     datas=[],
