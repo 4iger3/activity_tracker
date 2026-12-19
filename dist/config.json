@@ -1,6 +1,6 @@
 {
   "device_id": "1f18599b539242cb94f9e673047e860c",
-  "endpoint_url": "https://your-server.example.com/api/activity",
+  "endpoint_url": "http://desktop-hf8tm0f.tail8b4cc6.ts.net:8080/api/activity",
   "token": "n9bvZMvbJEQP0F_eSrB-lDnSV2T_L608R73lZArTSn8",
   "interval_seconds": 600,
   "idle_threshold_seconds": 60,
