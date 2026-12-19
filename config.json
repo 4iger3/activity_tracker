@@ -1,7 +1,7 @@
 {
   "device_id": "",
-  "endpoint_url": "http://127.0.0.1:8080/api/activity",
-  "token": "",
+  "endpoint_url": "https://your-server.example.com/api/activity",
+  "token": "n9bvZMvbJEQP0F_eSrB-lDnSV2T_L608R73lZArTSn8",
   "interval_seconds": 600,
   "idle_threshold_seconds": 60,
   "sample_interval_seconds": 1,

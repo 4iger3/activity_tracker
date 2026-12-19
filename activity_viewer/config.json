@@ -1,0 +1,6 @@
+{
+  "port": 8080,
+  "path": "/api/activity",
+  "token": "n9bvZMvbJEQP0F_eSrB-lDnSV2T_L608R73lZArTSn8",
+  "db_file": "activity.db"
+}

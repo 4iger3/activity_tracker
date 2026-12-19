@@ -62,10 +62,14 @@ class ActivityViewerServerTests(unittest.TestCase):
             "idle_seconds": 180,
             "is_active_now": True,
         }
+        token = str(self.cfg.get("token") or "")
+        headers = {"Content-Type": "application/json"}
+        if token:
+            headers["Authorization"] = f"Bearer {token}"
         req = urllib.request.Request(
             f"{self.base}{API_PATH}",
             data=json_dumps(payload).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
+            headers=headers,
             method="POST",
         )
         with urllib.request.urlopen(req, timeout=5) as r:
